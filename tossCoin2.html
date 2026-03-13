@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin toss</title>
+    <link rel="stylesheet" href="css/css.css">
+</head>
+<body>
+    <h1>Coin Toss with timer (page 3)</h1>
+    <button id="coinTossID">Toss Coin</button>
+    <br>
+    <br>
+    <img id="coinImageID" src="media/2.png" height="120px">
+    <br>    
+
+    
+
+<script>
+
+    const tossCoinButton = document.getElementById("coinTossID");
+    const tossCoinImg = document.getElementById("coinImageID");
+
+    tossCoinButton.addEventListener("click", TossCoin);
+    let CoinTosses=0;
+    let tossResult = "media/2.png";
+
+
+    
+
+    let headsTotal = 0;
+    let tailsTotal = 0;
+
+    function SwapImage()
+    {
+        tossCoinImg.src = tossResult;
+    }
+
+    function CoinResult()
+    {
+        
+        document.getElementById("tailsCountID").textContent = tailsTotal;
+        document.getElementById("headsCountID").textContent = headsTotal;
+        if (CoinTosses==10)
+    {
+        tossCoinButton.disabled = true;
+    }
+    else
+    {
+        tossCoinButton.disabled = false;
+    }
+        
+    }
+
+
+    function FlipCoin()
+    {
+        tossCoinImg.classList.remove("flip")
+        tossCoinImg.offsetWidth;
+        tossCoinImg.classList.add("flip")
+        //setInterval instead repeats every 250 miliseconds
+        //set to 350 to time with 180degrees ease-in
+        setTimeout(SwapImage, 350);
+
+        coinImageID.addEventListener("animationend", CoinResult);
+
+    }
+
+    function TossCoin()
+    {
+  
+        tossCoinButton.disabled = true;
+        CoinTosses ++;
+        const randomNumber= Math.floor(Math.random() * 2) + 1;
+
+        if (randomNumber == 1)
+    {
+        tossResult = "media/1.png";
+        tossCoinImg.alt = "Heads"
+        headsTotal++;
+        
+
+    }
+    else
+    {
+        tossResult = "media/2.png";
+        tossCoinImg.alt = "Tails"
+        tailsTotal++;
+        
+
+    }
+
+    FlipCoin(tossResult)
+
+    }
+
+</script>
+
+
+
+    <table>
+        <tr>
+            <th>Heads</th> <th>Tails</th>
+        </tr>
+        <tr>
+            <td id="headsCountID">0</td> <td id="tailsCountID">0</td>
+        </tr>
+    </table>
+    <br><br><br>
+<hr>
+    <a href="index.html">Page 1</a>
+    <br>
+    <a href="tossCoin.html">Page 2</a>
+    <a href="coinTimer.html">Page 4</a>
+
+
+</body>
+</html>

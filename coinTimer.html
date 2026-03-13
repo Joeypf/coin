@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<link rel="stylesheet" href="css/css.css">
+
+</head>
+<body>
+    <h1>Coin Toss</h1>
+    <br><br><br>
+    
+    <button id="startStopID">Toggle Toss</button>
+    <br><br><br><br>
+    <img id = "coinImageID" src="media/2.png" alt="Coin Image" height = "300px">
+    <br><br><br><br><br>
+
+ <table>
+    <tr>
+        <td><p id="currentSideID">Tails</p></td>
+        <td><p id="totalHeadsID">Total Heads: 0</p></td>
+        
+    </tr>
+    <tr>
+        <td><p id="totalTossesID">Total Tosses: 0</p></td>
+        <td><p id="totalTailsID">Total Tails: 0</p></td>
+    </tr>
+ </table>
+ 
+    <script>
+
+        const button = document.getElementById("startStopID");
+        const tTossesPara = document.getElementById("totalTossesID");
+        const tHeadsPara = document.getElementById("totalHeadsID");
+        const tTailsPara = document.getElementById("totalTailsID");
+        const coinImage = document.getElementById("coinImageID");
+        const currentSide = document.getElementById("currentSideID");
+
+
+        button.addEventListener("click", StartStop)
+
+        let totalTosses = 0;
+        let totalHeads = 0;
+        let totalTails = 0;
+
+        let timerID = null;
+
+        function StartStop()
+        {
+            console.log("StartStop executed");
+            
+            if (timerID == null)
+            {
+
+                timerID = setInterval(TossCoin, 100);
+
+            }
+            else
+            {
+
+             clearInterval(timerID);
+             timerID = null;
+
+            }
+
+
+            
+        }
+        function TossCoin()
+        {
+            coinImage.classList.remove("flipfast")
+            coinImage.offsetWidth;
+            coinImage.classList.add("flipfast")
+
+            console.log("Coin tossed");
+
+            let randomNumber = Math.random();
+            tossResult = Math.floor(randomNumber * 2) + 1;
+            console.log(tossResult);
+            totalTosses++;
+            tTossesPara.textContent = "Total Tosses: "+totalTosses;
+
+            if (tossResult == 1)
+        {
+            console.log("heads");
+            currentSide.textContent = "Heads";
+            coinImage.src = "media/1.png"
+            totalHeads++;
+            tHeadsPara.textContent = "Total Heads: " + totalHeads;
+
+        }
+        else
+        {
+            console.log("tails");
+            currentSide.textContent = "Tails";
+            coinImage.src = "media/2.png"
+            totalTails++;
+            tTailsPara.textContent = "Total Tails: " + totalTails;
+
+        }
+
+
+        }
+
+    </script>
+
+</body>
+</html>

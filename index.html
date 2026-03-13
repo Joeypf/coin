@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Actions</title>
+
+    <link rel="stylesheet" href="css/css.css">
+
+</head>
+<body>
+    
+    <h1>Coin Actions</h1>
+
+    <button id="headsID" onclick="DisplayHeads()">Heads</button>
+    <button id="tailsID" onclick="DisplayTails()">Tails</button>
+    <br><br>
+    <img id="imageID" src="media/1.png" alt="media/2.png" height="120px">
+
+    <script>
+
+        const image = document.getElementById("imageID");
+
+        function DisplayHeads()
+        {
+        
+            image.src = "media/1.png";
+
+    
+
+        }
+
+         function DisplayTails()
+        {
+           
+           image.src = "media/2.png";
+
+
+
+        }
+
+    </script>
+    <hr>
+    <h1>Coin Actions longway</h1>
+
+    <button id="headsID2" >Heads</button>
+    <button id="tailsID2" >Tails</button>
+    <br><br>
+    <img id="imageID2" src="media/1.png" alt="media/2.png" height="120px">
+
+    <script>
+
+        const image2 = document.getElementById("imageID2");
+        const heads2 = document.getElementById("headsID2");
+        const tails2 = document.getElementById("tailsID2");
+
+        heads2.addEventListener("click", LongWayHeads);
+        tails2.addEventListener("click", LongWayTails);
+
+
+
+        function LongWayHeads()
+        {
+        
+            image2.src="media/1.png";
+            image2.alt="Coin Heads";
+            
+        }
+
+         function LongWayTails()
+        {
+           
+          image2.src="media/2.png";
+            image2.alt="Coin tails";
+        }
+
+    </script>
+<hr>
+
+
+
+
+
+<a href="tossCoin.html">Page 2</a>
+</body>
+</html>
